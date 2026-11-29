@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "Ashen Crown Companion Manager",
+  "short_name": "Ashen Companions",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131416",
+  "theme_color": "#131416",
+  "description": "Private D&D 3.5 companion sheets and dice rolls.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
