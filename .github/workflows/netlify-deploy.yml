@@ -1,0 +1,24 @@
+name: Deploy Companion Manager
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo 'Configure the NETLIFY_BUILD_HOOK repository secret first.'
+            exit 1
+          fi
+          curl --fail --silent --show-error --output /dev/null --max-time 30 --request POST --header 'Content-Type: application/json' --data '{}' "$NETLIFY_BUILD_HOOK"
+          echo 'Netlify build requested. Check Netlify for deployment status.'
