@@ -10,6 +10,7 @@ test('reproduces corrected Round 2 pounce without rolling',()=>{
  assert.equal(r.dmg,'12d6+280'); assert.equal(r.crit,'18d6+420');
  assert.equal(vara({charge:true,pa:20,heedless:false}).rolls[0],46);
  assert.equal(vara({charge:false,pa:20,heedless:true}).rolls[0],44);
+ assert.equal(vara({charge:true,pa:4,heedless:true}).rolls[0],62);
  assert.match(packet(r),/wait for my rolls/);
 });
 test('weapon extra dice are not multiplied and size buffs cannot double count',()=>{

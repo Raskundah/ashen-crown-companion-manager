@@ -13,7 +13,7 @@ const bounded=(n,hi)=>Math.max(0,Math.min(hi,Math.trunc(Number(n)||0)));
 const clampSize=n=>bounded(n,4);
 const neutral=kind=>kind==='vara'?{charge:true,size:0,pa:0,heedless:false}:{feet:30};
 function vara(o={}){
- const b=baseline.vara,charge=!!o.charge,pa=bounded(o.pa,20),shift=charge&&pa>0&&!!o.heedless;
+ const b=baseline.vara,charge=!!o.charge,pa=bounded(o.pa,20),shift=charge&&pa>=5&&!!o.heedless;
  const size=clampSize(o.size),rm=!!o.might&&size===0;
  const category=rm?1:size,names=['Medium','Large','Huge','Gargantuan','Colossal'];
  const str=b.str+(o.rage?4:0)+(o.godslayer?12:0)+(rm?4:size*8);

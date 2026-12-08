@@ -28,7 +28,7 @@
     <div class="bar"><button type="submit">Save shortcut</button></div>
   </form><p class="muted">Saved on this device only. Use the conversation’s /c/ URL, not a public share link. Open, paste and send it yourself in the original chat.</p></details>
   <p class="muted">Reference: <a href="https://www.d20srd.org/srd/combat/specialAttacks.htm#charge" target="_blank" rel="noopener noreferrer">Charge</a>, <a href="https://www.d20srd.org/srd/spells/haste.htm" target="_blank" rel="noopener noreferrer">Haste</a>. Shock Trooper and weapon properties follow the campaign’s recorded setup; table-specific values are shown separately.</p>
-</div></details><div id="hero"></div><nav class="tabs" id="tabs"></nav><section id="content"></section><div class="roll" id="roll" role="status"></div><p class="note">No character data is sent to a server and no Roll20 writes are made. Guarded campaign migrations preserve local notes and existing resources; divine modifiers are displayed as overlays. Local notes and imported snapshots are stored in this browser when supported; keep your original Roll20 exports.</p></main><script src="./combat-cards.js?v=19"></script><script type="application/json" id="seed">[]</script><script>
+</div></details><div id="hero"></div><nav class="tabs" id="tabs"></nav><section id="content"></section><div class="roll" id="roll" role="status"></div><p class="note">No character data is sent to a server and no Roll20 writes are made. Guarded campaign migrations preserve local notes and existing resources; divine modifiers are displayed as overlays. Local notes and imported snapshots are stored in this browser when supported; keep your original Roll20 exports.</p></main><script src="./combat-cards.js?v=19a"></script><script type="application/json" id="seed">[]</script><script>
 'use strict';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=v=>v===undefined||v===null||v===''?'—':String(v), sign=v=>v===undefined||v===null||v===''?'—':Number.isFinite(Number(v))?(Number(v)>=0?'+':'')+Number(v):String(v);
 const skillNames={appraise:'Appraise',autohypnosis:'Autohypnosis',balance:'Balance',bluff:'Bluff',climb:'Climb',concentration:'Concentration',craft1:'Craft 1',craft2:'Craft 2',craft3:'Craft 3',decipherscript:'Decipher Script',diplomacy:'Diplomacy',disabledevice:'Disable Device',disguise:'Disguise',escapeartist:'Escape Artist',forgery:'Forgery',gatherinformation:'Gather Information',handleanimal:'Handle Animal',heal:'Heal',hide:'Hide',intimidate:'Intimidate',iaijutsufocus:'Iaijutsu Focus',jump:'Jump',knowarcana:'Knowledge (Arcana)',knowengineer:'Knowledge (Architecture & Engineering)',knowdungeon:'Knowledge (Dungeoneering)',knowgeography:'Knowledge (Geography)',knowhistory:'Knowledge (History)',knowlocal:'Knowledge (Local)',knownature:'Knowledge (Nature)',knownobility:'Knowledge (Nobility)',knowpsionic:'Knowledge (Psionics)',knowreligion:'Knowledge (Religion)',knowplanes:'Knowledge (The Planes)',listen:'Listen',martiallore:'Martial Lore',movesilent:'Move Silently',openlock:'Open Lock',perform1:'Perform 1',perform2:'Perform 2',perform3:'Perform 3',profession1:'Profession 1',profession2:'Profession 2',profession3:'Profession 3',psicraft:'Psicraft',ride:'Ride',search:'Search',sensemotive:'Sense Motive',sleightofhand:'Sleight of Hand',spellcraft:'Spellcraft',spot:'Spot',survival:'Survival',swim:'Swim',truespeak:'Truespeak',tumble:'Tumble',usemagicdevice:'Use Magic Device',usepsionicdevice:'Use Psionic Device',userope:'Use Rope',otherskill:'Other Skill'};
@@ -722,7 +722,7 @@ function bindCombatCards(){
   vara:[
    ['charge','Charge and pounce'],['haste','Haste'],['luck','Power of Luck (+10)'],['unseen','Unseen attacker (+2)'],
    ['rage','Rage (+4 STR)'],['godslayer','Godslayer (+12 profane STR)'],['might','Righteous Might if no Alter Size'],
-   ['leading','Leading the Charge stance'],['cunning','Target flanked or flat-footed (Battle Cunning)'],['heedless','Shock Trooper: shift Power Attack to AC']
+   ['leading','Leading the Charge stance'],['cunning','Target flanked or flat-footed (Battle Cunning)'],['heedless','Shock Trooper: shift Power Attack 5+ to AC']
   ],
   syl:[
    ['haste','Haste'],['rapid','Rapid Shot'],['luck','Power of Luck (+10)'],['unseen','Unseen attacker (+2)'],
@@ -762,7 +762,7 @@ function bindCombatCards(){
   for(const f of $('combat-inputs').querySelectorAll('[data-option]')){
    const k=f.dataset.option;
    if(f.type==='checkbox')f.checked=!!card[kind][k];else f.value=String(card[kind][k]??(f.type==='number'?0:''));
-   if(k==='heedless')f.disabled=!card.vara.charge||!(Number(card.vara.pa)>0);
+   if(k==='heedless')f.disabled=!card.vara.charge||!(Number(card.vara.pa)>=5);
    if(k==='supremacy')f.querySelector('option[value="5"]').disabled=!card.vara.haste;
   }
  };
@@ -787,7 +787,7 @@ function bindCombatCards(){
   if(!k)return;
   card[kind][k]=f.type==='checkbox'?f.checked:f.value;
   if(kind==='vara'&&['charge','pa'].includes(k)){
-    const toggle=$('combat-inputs').querySelector('[data-option="heedless"]');toggle.disabled=!card.vara.charge||!(Number(card.vara.pa)>0);
+    const toggle=$('combat-inputs').querySelector('[data-option="heedless"]');toggle.disabled=!card.vara.charge||!(Number(card.vara.pa)>=5);
   }
   if(kind==='vara'&&k==='haste'){
     const fifth=$('combat-inputs').querySelector('[data-option="supremacy"] option[value="5"]');fifth.disabled=!card.vara.haste;

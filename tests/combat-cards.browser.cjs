@@ -35,7 +35,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
   await p.locator('#combat-cards > summary').click();
   assert.equal(await p.getByRole('link',{name:'Open campaign chat'}).getAttribute('href'),dummy);
   assert.match(await p.locator('#combat-results').textContent(),/\+66 \/ \+61 \/ \+56 \/ \+51/);
-  assert.ok(await p.evaluate(async()=> (await caches.keys()).includes('ashen-companion-shell-v19')));
+  assert.ok(await p.evaluate(async()=> (await caches.keys()).includes('ashen-companion-shell-v19a')));
   assert.deepEqual(errors,[]);
   console.log('Mobile copy, local-only chat shortcut, both combat cards and offline reload passed.');
  }finally{await b.close();}
